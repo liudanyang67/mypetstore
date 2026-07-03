@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common/layout :: head('PETSTORE - Search Results')}"></head>
+<body>
+
+<div th:replace="~{common/layout :: header}"></div>
+
+<div id="Content">
+    <div id="Catalog">
+        <h2>Search Results</h2>
+
+        <p th:if="${productList == null or productList.size() == 0}">No products found.</p>
+
+        <table th:if="${productList != null and productList.size() > 0}">
+            <tr th:each="product : ${productList}">
+                <td>
+                    <a th:href="@{/productForm(productId=${product.productId})}" th:text="${product.name}"></a>
+                </td>
+                <td th:text="${product.description}"></td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<div th:replace="~{common/layout :: footer}"></div>
+
+</body>
+</html>

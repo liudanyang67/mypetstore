@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>PETSTORE - My Orders</title>
+    <link rel="StyleSheet" th:href="@{/css/mypetstore.css}" type="text/css" media="screen" />
+</head>
+<body>
+<div id="Header">
+    <div id="Logo">
+        <div id="LogoContent">
+            <a th:href="@{/mainForm}"><img th:src="@{/images/logo-topbar.gif}" alt="Logo" /></a>
+        </div>
+    </div>
+
+    <div id="Menu">
+        <div id="MenuContent">
+            <a th:href="@{/cart}"><img align="middle" name="img_cart" th:src="@{/images/cart.gif}" alt="Cart" /></a>
+            <img align="middle" th:src="@{/images/separator.gif}" />
+            <a th:href="@{/signout}">Sign Out</a>
+            <img align="middle" th:src="@{/images/separator.gif}" />
+            <a th:href="@{/myAccount}">My Account</a>
+            <img align="middle" th:src="@{/images/separator.gif}" />
+            <a th:href="@{/help.html}">help</a>
+        </div>
+    </div>
+</div>
+
+<div id="Content">
+    <div id="Catalog">
+        <h2>My Orders</h2>
+
+        <table>
+            <tr>
+                <th>Order ID</th>
+                <th>Date</th>
+                <th>Total Price</th>
+                <th>Status</th>
+            </tr>
+            <tr th:each="order : ${orders}">
+                <td>
+                    <a th:href="@{/viewOrder(orderId=${order.orderId})}" th:text="${order.orderId}"></a>
+                </td>
+                <td th:text="${order.orderDate}"></td>
+                <td th:text="${'$' + order.totalPrice}"></td>
+                <td>
+                    <span th:if="${order.status == 'P'}" style="color: orange; font-weight: bold;">Pending</span>
+                    <span th:if="${order.status == 'S'}" style="color: blue; font-weight: bold;">Shipped</span>
+                    <span th:if="${order.status == 'C' or order.status == 'R'}" style="color: green; font-weight: bold;">Completed</span>
+                    <span th:if="${order.status == 'Q'}" style="color: red; font-weight: bold;">Cancelled</span>
+                    <span th:if="${order.status != 'P' and order.status != 'S' and order.status != 'C' and order.status != 'R' and order.status != 'Q'}" th:text="${order.status}"></span>
+                </td>
+            </tr>
+            <tr th:if="${orders == null or orders.size() == 0}">
+                <td colspan="4">No orders found.</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<div id="Footer">
+    <div id="PoweredBy">&nbsp;<a href="Http://www.csu.edu.cn">www.csu.edu.cn</a></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common/layout :: head('Product List')}"></head>
+<body>
+
+<div th:replace="~{common/layout :: header}"></div>
+
+<div id="Content">
+    <div id="Catalog">
+        <h2>Product List</h2>
+        <a th:href="@{/admin/product/addProduct}">Add New Product</a>
+        <table>
+            <tr>
+                <th>Product ID</th><th>Name</th><th>Description</th><th>Category</th><th>Image</th><th>Action</th>
+            </tr>
+            <tr th:each="p : ${products}">
+                <td th:text="${p.productId}"></td>
+                <td th:text="${p.name}"></td>
+                <td th:text="${#strings.substring(p.description, #strings.indexOf(p.description, '>') + 1)}"></td>
+                <td th:text="${p.categoryId}"></td>
+                <td>
+                    <img th:src="@{'/images/' + ${#strings.substring(p.description, #strings.indexOf(p.description, 'images/') + 7, #strings.indexOf(p.description, '.gif') + 4)}}"
+                         th:alt="${p.name}"
+                         style="max-width: 100px; max-height: 100px;"
+                         onerror="this.src='/images/splash.gif';" />
+                </td>
+                <td>
+                    <a th:href="@{/admin/product/editProduct(productId=${p.productId})}">Edit</a>
+                    <a th:href="@{/admin/product/deleteProduct(productId=${p.productId})}" onclick="return confirm('Delete this product?')">Delete</a>
+                </td>
+            </tr>
+        </table>
+        <a th:href="@{/admin/index}">Back to Dashboard</a>
+    </div>
+</div>
+
+<div th:replace="~{common/layout :: footer}"></div>
+</body>
+</html>

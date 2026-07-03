@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <title th:text="${title}">PETSTORE</title>
+    <link rel="StyleSheet" th:href="@{/css/mypetstore.css}" type="text/css" media="screen" />
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.1/dist/jquery.min.js"></script>
+</head>
+<body>
+
+<div th:fragment="header">
+    <div id="Header">
+        <div id="Logo">
+            <div id="LogoContent">
+                <a th:href="@{/mainForm}"><img th:src="@{/images/logo-topbar.gif}" alt="Logo" /></a>
+            </div>
+        </div>
+
+        <div id="Menu">
+            <div id="MenuContent">
+                <a th:href="@{/cart}"><img align="middle" name="img_cart" th:src="@{/images/cart.gif}" alt="Cart" /></a>
+                <img align="middle" th:src="@{/images/separator.gif}" />
+
+                <span th:if="${session.loginAccount == null}">
+                    <a th:href="@{/signonForm}">Sign In</a>
+                    <img align="middle" th:src="@{/images/separator.gif}" />
+                </span>
+
+                <span th:if="${session.loginAccount != null}">
+                    <a th:href="@{/signout}">Sign Out</a>
+                    <img align="middle" th:src="@{/images/separator.gif}" />
+                    <a th:href="@{/myAccount}">My Account</a>
+                    <img align="middle" th:src="@{/images/separator.gif}" />
+                </span>
+
+                <span th:if="${session.admin != null}">
+                    <a th:href="@{/admin/logout}">Admin Sign Out</a>
+                    <img align="middle" th:src="@{/images/separator.gif}" />
+                    <a th:href="@{/admin/index}">Admin Panel</a>
+                    <img align="middle" th:src="@{/images/separator.gif}" />
+                    <span style="color: #ff6600; font-weight: bold;">Admin Mode</span>
+                    <img align="middle" th:src="@{/images/separator.gif}" />
+                </span>
+
+                <a th:href="@{/help.html}">help</a>
+            </div>
+        </div>
+
+        <div id="Search">
+            <div id="SearchContent">
+                <form th:action="@{/searchProduct}" method="get">
+                    <input type="text" name="keyword" size="14" id="keyword">
+                    <input type="submit" value="Search">
+                </form>
+                <div id="productAutoComplete">
+                    <ul id="productAutoList"></ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="QuickLinks">
+            <a th:href="@{/categoryForm(categoryId='FISH')}"><img th:src="@{/images/sm_fish.gif}"/></a>
+            <img th:src="@{/images/separator.gif}" />
+            <a th:href="@{/categoryForm(categoryId='DOGS')}"><img th:src="@{/images/sm_dogs.gif}"/></a>
+            <img th:src="@{/images/separator.gif}" />
+            <a th:href="@{/categoryForm(categoryId='REPTILES')}"><img th:src="@{/images/sm_reptiles.gif}"/></a>
+            <img th:src="@{/images/separator.gif}" />
+            <a th:href="@{/categoryForm(categoryId='CATS')}"><img th:src="@{/images/sm_cats.gif}"/></a>
+            <img th:src="@{/images/separator.gif}" />
+            <a th:href="@{/categoryForm(categoryId='BIRDS')}"><img th:src="@{/images/sm_birds.gif}"/></a>
+        </div>
+    </div>
+</div>
+
+<div th:fragment="footer">
+        <div id="Footer">
+        <div id="PoweredBy">&nbsp;<a href="Http://www.csu.edu.cn">www.csu.edu.cn</a></div>
+        <div id="Banner">
+            <span th:if="${session.loginAccount != null and session.loginAccount.bannerOption}"
+                  th:utext="${session.loginAccount.bannerName}"></span>
+            <span th:if="${session.admin != null}" style="color: #ff6600; font-weight: bold;">
+                Administrator Mode - <a th:href="@{/admin/index}" style="color: #ff6600;">Return to Admin Panel</a>
+            </span>
+        </div>
+    </div>
+
+    <script th:src="@{/js/productAuto.js}"></script>
+</body>
+</html>
+

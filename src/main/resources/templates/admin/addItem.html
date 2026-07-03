@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common/layout :: head('Add Item')}"></head>
+<body>
+
+<div th:replace="~{common/layout :: header}"></div>
+
+<div id="Content">
+  <div id="Catalog">
+    <h2>Add Item</h2>
+    <form th:action="@{/admin/product/addItem}" method="post">
+      <table>
+        <tr><td>Item ID:</td><td><input type="text" name="itemId" required/></td></tr>
+        <tr>
+          <td>Product ID:</td>
+          <td>
+            <select name="productId">
+              <option th:each="p : ${products}" th:value="${p.productId}" th:text="${p.productId} + ' - ' + ${p.name}"></option>
+            </select>
+          </td>
+        </tr>
+        <tr><td>List Price:</td><td><input type="text" name="listPrice" required/></td></tr>
+        <tr><td>Unit Cost:</td><td><input type="text" name="unitCost"/></td></tr>
+        <tr><td>Supplier ID:</td><td><input type="text" name="supplierId"/></td></tr>
+        <tr><td>Status:</td><td><input type="text" name="status" value="P"/></td></tr>
+        <tr><td>Attribute 1:</td><td><input type="text" name="attribute1"/></td></tr>
+        <tr><td>Attribute 2:</td><td><input type="text" name="attribute2"/></td></tr>
+        <tr><td>Attribute 3:</td><td><input type="text" name="attribute3"/></td></tr>
+        <tr><td>Attribute 4:</td><td><input type="text" name="attribute4"/></td></tr>
+        <tr><td>Attribute 5:</td><td><input type="text" name="attribute5"/></td></tr>
+        <tr><td>Inventory Quantity:</td><td><input type="text" name="quantity" required/></td></tr>
+        <tr><td colspan="2"><input type="submit" value="Save"/><a th:href="@{/admin/product/itemList}">Cancel</a></td></tr>
+      </table>
+    </form>
+  </div>
+</div>
+
+<div th:replace="~{common/layout :: footer}"></div>
+</body>
+</html>

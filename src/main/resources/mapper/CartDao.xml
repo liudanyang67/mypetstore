@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="csu.web.mypetstore.persistence.CartDao">
+
+    <resultMap id="cartItemResultMap" type="CartItem">
+        <id column="ITEMID" property="item.itemId"/>
+        <result column="QUANTITY" property="quantity"/>
+    </resultMap>
+
+    <select id="getCartItemsByUsername" parameterType="string" resultMap="cartItemResultMap">
+        SELECT ITEMID, QUANTITY
+        FROM CART
+        WHERE USERID = #{username} AND STATE = 'exist'
+    </select>
+
+    <insert id="insertCartItem">
+        INSERT INTO CART (USERID, ITEMID, QUANTITY, STATE)
+        VALUES (#{username}, #{itemId}, #{quantity}, 'exist')
+    </insert>
+
+    <update id="updateCartItem">
+        UPDATE CART
+        SET QUANTITY = #{quantity}
+        WHERE USERID = #{username} AND ITEMID = #{itemId}
+    </update>
+
+    <delete id="deleteCartItem">
+        DELETE FROM CART
+        WHERE USERID = #{username} AND ITEMID = #{itemId}
+    </delete>
+
+    <delete id="clearCartByUsername" parameterType="string">
+        DELETE FROM CART
+        WHERE USERID = #{username}
+    </delete>
+
+    <select id="getQuantityByUsernameAndItemId" resultType="int">
+        SELECT QUANTITY
+        FROM CART
+        WHERE USERID = #{username} AND ITEMID = #{itemId}
+    </select>
+
+    <update id="updateCartItemState">
+        UPDATE CART
+        SET STATE = #{state}
+        WHERE USERID = #{username} AND ITEMID = #{itemId}
+    </update>
+</mapper>
+

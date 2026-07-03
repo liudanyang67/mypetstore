@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common/layout :: head('PETSTORE - Product Detail')}"></head>
+<body>
+
+<div th:replace="~{common/layout :: header}"></div>
+
+<div id="Content">
+    <div id="BackLink">
+        <a th:href="@{/categoryForm(categoryId=${product.categoryId})}">Return to <span th:text="${product.categoryId}"></span></a>
+    </div>
+
+    <div id="Catalog">
+        <h2 th:text="${product.name}"></h2>
+
+        <table>
+            <tr>
+                <th>Item ID</th>
+                <th>Product ID</th>
+                <th>Description</th>
+                <th>List Price</th>
+                <th>&nbsp;</th>
+            </tr>
+            <tr th:each="item : ${itemList}">
+                <td>
+                    <a th:href="@{/itemForm(itemId=${item.itemId})}" th:text="${item.itemId}"></a>
+                </td>
+                <td th:text="${item.product.productId}"></td>
+                <td>
+                    <span th:text="${item.attribute1}"></span>
+                    <span th:text="${item.attribute2}"></span>
+                    <span th:text="${item.attribute3}"></span>
+                    <span th:text="${item.attribute4}"></span>
+                    <span th:text="${item.attribute5}"></span>
+                    <span th:text="${product.name}"></span>
+                </td>
+                <td><span th:text="${'$' + #numbers.formatDecimal(item.listPrice, 1, 2)}"></span></td>
+                <td>
+                    <a th:href="@{/addItemToCart(workingItemId=${item.itemId})}" class="Button">Add to Cart</a>
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<div th:replace="~{common/layout :: footer}"></div>
+
+</body>
+</html>

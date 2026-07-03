@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common/layout :: head('PETSTORE')}"></head>
+<body>
+
+<div th:replace="~{common/layout :: header}"></div>
+
+<div id="Content">
+    <div id="Welcome" th:if="${session.loginAccount != null}" style="display: none;">
+        <div id="WelcomeContent">
+            <span th:text="'Welcome, ' + ${session.loginAccount.firstName} + '!'"></span>
+        </div>
+    </div>
+
+    <div id="Main">
+        <div id="Sidebar">
+            <div id="SidebarContent">
+                <a th:href="@{/categoryForm(categoryId='FISH')}"><img th:src="@{/images/fish_icon.gif}" alt="Fish" /></a><br />
+                Saltwater, Freshwater <br />
+                <a th:href="@{/categoryForm(categoryId='DOGS')}"><img th:src="@{/images/dogs_icon.gif}" alt="Dogs" /></a><br />
+                Various Breeds <br />
+                <a th:href="@{/categoryForm(categoryId='CATS')}"><img th:src="@{/images/cats_icon.gif}" alt="Cats" /></a><br />
+                Various Breeds, Exotic Varieties <br />
+                <a th:href="@{/categoryForm(categoryId='REPTILES')}"><img th:src="@{/images/reptiles_icon.gif}" alt="Reptiles" /></a><br />
+                Lizards, Turtles, Snakes <br />
+                <a th:href="@{/categoryForm(categoryId='BIRDS')}"><img th:src="@{/images/birds_icon.gif}" alt="Birds" /></a><br />
+                Exotic Varieties
+            </div>
+        </div>
+
+        <div id="MainImage">
+            <div id="MainImageContent">
+                <map name="estoremap">
+                    <area alt="Birds" coords="72,2,280,250"
+                          th:href="@{/categoryForm(categoryId='BIRDS')}" shape="RECT" />
+                    <area alt="Fish" coords="2,180,72,250"
+                          th:href="@{/categoryForm(categoryId='FISH')}" shape="RECT" />
+                    <area alt="Dogs" coords="60,250,130,320"
+                          th:href="@{/categoryForm(categoryId='DOGS')}" shape="RECT" />
+                    <area alt="Reptiles" coords="140,270,210,340"
+                          th:href="@{/categoryForm(categoryId='REPTILES')}" shape="RECT" />
+                    <area alt="Cats" coords="225,240,295,310"
+                          th:href="@{/categoryForm(categoryId='CATS')}" shape="RECT" />
+                    <area alt="Birds" coords="280,180,350,250"
+                          th:href="@{/categoryForm(categoryId='BIRDS')}" shape="RECT" />
+                </map>
+                <img height="355" th:src="@{/images/splash.gif}" align="middle"
+                     usemap="#estoremap" width="350" alt="Splash" />
+            </div>
+        </div>
+        <div id="productHoverTip" style="display:none;"></div>
+        <div id="Separator">&nbsp;</div>
+    </div>
+</div>
+
+<div th:replace="~{common/layout :: footer}"></div>
+
+<script th:src="@{/js/productInfo.js}"></script>
+<script>
+    // Welcome提示淡出效果
+    window.onload = function() {
+        var welcomeDiv = document.getElementById('Welcome');
+        if (welcomeDiv) {
+            // 先显示
+            welcomeDiv.style.display = 'block';
+            welcomeDiv.style.opacity = '1';
+
+            // 2秒后开始淡出
+            setTimeout(function() {
+                var opacity = 1;
+                var fadeInterval = setInterval(function() {
+                    opacity -= 0.1;
+                    welcomeDiv.style.opacity = opacity;
+
+                    if (opacity <= 0) {
+                        clearInterval(fadeInterval);
+                        welcomeDiv.style.display = 'none';
+                    }
+                }, 100);
+            }, 2000);
+        }
+    };
+</script>
+</body>
+</html>

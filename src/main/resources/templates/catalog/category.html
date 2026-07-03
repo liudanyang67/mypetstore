@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common/layout :: head('PETSTORE - Category')}"></head>
+<body>
+
+<div th:replace="~{common/layout :: header}"></div>
+
+<div id="Content">
+    <div id="BackLink">
+        <a th:href="@{/mainForm}">Return to Main Menu</a>
+    </div>
+
+    <div id="Catalog">
+        <h2 th:text="${category.name}">Category Name</h2>
+
+        <table>
+            <tr>
+                <th>Product ID</th>
+                <th>Name</th>
+            </tr>
+            <tr th:each="product : ${productList}">
+                <td>
+                    <a th:href="@{/productForm(productId=${product.productId})}" th:text="${product.productId}"></a>
+                </td>
+                <td th:text="${product.name}"></td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<div th:replace="~{common/layout :: footer}"></div>
+
+</body>
+</html>

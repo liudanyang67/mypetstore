@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="csu.web.mypetstore.persistence.ProductDao">
+
+    <resultMap id="productResultMap" type="Product">
+        <id column="PRODUCTID" property="productId"/>
+        <result column="NAME" property="name"/>
+        <result column="DESCN" property="description"/>
+        <result column="CATEGORY" property="categoryId"/>
+    </resultMap>
+
+    <select id="getProductListByCategory" resultMap="productResultMap">
+        SELECT PRODUCTID, NAME, DESCN, CATEGORY
+        FROM PRODUCT
+        WHERE CATEGORY = #{categoryId}
+    </select>
+
+    <select id="getProduct" resultMap="productResultMap">
+        SELECT PRODUCTID, NAME, DESCN, CATEGORY
+        FROM PRODUCT
+        WHERE PRODUCTID = #{productId}
+    </select>
+
+    <select id="searchProductList" resultMap="productResultMap">
+        SELECT PRODUCTID, NAME, DESCN, CATEGORY
+        FROM PRODUCT
+        WHERE LOWER(name) LIKE CONCAT('%', #{keywords}, '%')
+    </select>
+    <!-- 获取所有商品（后台列表） -->
+    <select id="getAllProducts" resultMap="productResultMap">
+        SELECT PRODUCTID, NAME, DESCN, CATEGORY FROM PRODUCT
+    </select>
+
+    <insert id="insertProduct" parameterType="Product">
+        INSERT INTO PRODUCT (PRODUCTID, NAME, DESCN, CATEGORY) VALUES (#{productId}, #{name}, #{description}, #{categoryId})
+    </insert>
+
+    <update id="updateProduct" parameterType="Product">
+        UPDATE PRODUCT SET NAME = #{name}, DESCN = #{description}, CATEGORY = #{categoryId} WHERE PRODUCTID = #{productId}
+    </update>
+
+    <delete id="deleteProduct">
+        DELETE FROM PRODUCT WHERE PRODUCTID = #{productId}
+    </delete>
+</mapper>

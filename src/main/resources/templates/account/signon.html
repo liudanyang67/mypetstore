@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common/layout :: head('PETSTORE - Sign In')}"></head>
+<body>
+
+<div th:replace="~{common/layout :: header}"></div>
+
+<div id="Content">
+    <div id="Catalog">
+        <form th:action="@{/signon}" method="post">
+            <p>Please enter your username and password.</p>
+
+            <p th:if="${errorMessage != null}" style="color: red;" th:text="${errorMessage}"></p>
+
+            <p>
+                Username:<input type="text" name="username" /> <br />
+                Password:<input type="password" name="password" /><br />
+                Captcha:<input type="text" name="captcha" id="captcha" maxlength="4" required /><br />
+                <img th:src="@{/captcha}" id="captchaImage" alt="Captcha" style="vertical-align: middle;" />
+                <a href="javascript:refreshCaptcha()">Refresh</a>
+            </p>
+            <input type="submit" value="Login" />
+        </form>
+        Need a user name and password?
+        <a th:href="@{/registerForm}">Register Now!</a>
+    </div>
+</div>
+
+<div th:replace="~{common/layout :: footer}"></div>
+
+<script>
+    function refreshCaptcha() {
+        document.getElementById('captchaImage').src = '/captcha?' + new Date().getTime();
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,573 @@
+body {
+    margin: 0 auto;
+    padding: 0ex;
+    font-family: helvetica, tahoma, arial, verdana, sans-serif;
+    font-size: 2ex;
+    color: #333;
+    background-color: #444;
+    width: 1080px;
+}
+
+pre {
+    font-family: "Courier New", Courier, mono;
+
+    font-style: normal;
+    background-color: #FFFFFF;
+    white-space: pre
+}
+
+h1 {
+    margin: 1ex 0ex 1ex 0ex;
+    padding: 0ex;
+
+    line-height: 3ex;
+    font-weight: 900;
+    color: #666;
+}
+
+h2 {
+    margin: 2ex 0ex 1ex 0ex;
+    padding: 0ex;
+
+    line-height: 2ex;
+    font-weight: 700;
+    color: #444;
+}
+
+h3 {
+    margin: 1ex 0ex 1ex 0ex;
+    padding: 0ex;
+
+    line-height: 1.6ex;
+    font-weight: 700;
+    color: #222;
+}
+
+p {
+    font-family: helvetica, tahoma, arial, verdana, sans-serif;
+
+    margin: 0ex 0ex 0ex 0ex;
+    padding: 2ex;
+}
+
+img {
+    border: 0;
+}
+
+li {
+    font-family: helvetica, tahoma, arial, verdana, sans-serif;
+
+    margin: 0ex 0ex 0ex 0ex;
+    padding: 0ex;
+}
+
+table {
+    border-width: 0;
+    empty-cells: show;
+}
+
+td, th {
+    empty-cells: show;
+    padding: .3ex .3ex;
+    vertical-align: top;
+    text-align: left;
+    border-width: 0;
+    border-spacing: 0;
+    background-color: #ececec
+}
+
+th {
+    font-weight: bold;
+    background-color: #e2e2e2;
+}
+
+a, a:visited, a:link {
+    color: #039;
+
+    text-decoration: none;
+    font-family: helvetica, tahoma, arial, verdana, sans-serif;
+}
+
+a:hover {
+    color: #69f;
+}
+
+a.Button, a.Button:link, a.Button:visited {
+    padding: .3ex;
+    color: #fff;
+    background-color: #005e21;
+    text-decoration: none;
+    font-family: helvetica, tahoma, arial, verdana, sans-serif;
+    font-size: 1.5ex;
+}
+
+a.Button:hover {
+    color: #000;
+    background-color: #54c07a;
+}
+
+#Logo {
+    width: 33%;
+    height: 9ex;
+    margin: 0ex 0ex 0ex 0ex;
+    padding: 0ex 0ex 0ex 0ex;
+    border-width: 0ex 0ex .3ex 0px;
+    border-style: solid;
+    border-color: #ccc;
+    float: left;
+    background-color: #000;
+    color: #fff;
+    line-height: 9ex;
+    voice-family: "\"}\"";
+    voice-family: inherit;
+    height: 9ex;
+}
+
+body>#Logo {
+    height: 9ex;
+}
+
+#Menu {
+    width: 33%;
+    height: 9ex;
+    margin: 0ex 0ex 0ex 0ex;
+    padding: 0ex 0ex 0ex 0ex;
+    border-width: 0ex 0ex .3ex 0px;
+    border-style: solid;
+    border-color: #ccc;
+    float: left;
+    background-color: #000;
+    color: #eaac00;
+    text-decoration: none;
+    font-family: helvetica, tahoma, arial, verdana, sans-serif;
+    text-align: center;
+    line-height: 9ex;
+    voice-family: "\"}\"";
+    voice-family: inherit;
+    height: 9ex;
+}
+
+#Menu, #Menu a, #Menu a:link, #Menu a:visited, #Menu a:hover {
+    color: #eaac00;
+    text-decoration: none;
+    font-family: helvetica, tahoma, arial, verdana, sans-serif;
+}
+
+body>#Menu {
+    height: 9ex;
+}
+
+{
+}
+
+#Search{
+    width: 33%;
+    height: 9ex;
+    margin: 0ex 0ex 0ex 0ex;
+    padding: 0ex 0ex 0ex 0ex;
+    border-width: 0ex 0ex .3ex 0px;
+    border-style: solid;
+    border-color: #ccc;
+    float: left;
+    text-align: center;
+    background-color: #000;
+    color: #eaac00;
+    line-height: 9ex;
+    voice-family: "\"}\"";
+    voice-family: inherit;
+    height: 9ex;
+    position: relative;
+}
+
+body>#Search {
+    height: 9ex;
+}
+
+#Search input {
+    border-width: .1ex .1ex .1ex .1ex;
+    border-style: solid;
+    border-color: #aaa;
+    background-color: #666;
+    color: #eaac00;
+}
+
+#SearchContent {
+    position: static;
+}
+
+#productAutoComplete{
+    background: #fff;
+    position: absolute;
+    top: 5.9ex;
+    left: 51.5%;
+    transform: translateX(-50%);
+    width: 200px;
+    display: none;
+    z-index: 1000;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    border: 1px solid #aaa;
+}
+
+#productAutoList{
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.productAutoItem{
+    list-style: none;
+    height: 25px;
+    line-height: 25px;
+    font-size: 12px;
+    text-align: left;
+    padding: 0 10px;
+    margin: 0;
+    border-bottom: 1px solid #ddd;
+    color: #333;
+    cursor: pointer;
+}
+
+.productAutoItem:last-child {
+    border-bottom: none;
+}
+
+#productAutoList li.productAutoItem {
+    list-style: none;
+    height: 25px;
+    line-height: 25px;
+    font-size: 12px;
+    text-align: left;
+    padding: 0 10px;
+    margin: 0;
+    border-bottom: 1px solid #ddd;
+    color: #333;
+    cursor: pointer;
+}
+
+#productAutoList li.productAutoItem:hover {
+    background-color: #f0f0f0;
+}
+
+#QuickLinks {
+    text-align: center;
+    background-color: #FFF;
+    width: 99%;
+}
+
+#PoweredBy {
+    width: 30%;
+    height: 9ex;
+    margin: 0ex 0ex 0ex 0ex;
+    padding: 0ex 0ex 0ex 0ex;
+    border-width: .3ex 0ex .3ex 0px;
+    border-style: solid;
+    border-color: #ccc;
+    float: left;
+    background-color: #000;
+    color: #fff;
+    line-height: 9ex;
+    voice-family: "\"}\"";
+    voice-family: inherit;
+    height: 9ex;
+}
+
+body>#PoweredBy {
+    height: 9ex;
+}
+
+#Banner {
+    width: 69%;
+    height: 9ex;
+    margin: 0ex 0ex 0ex 0ex;
+    padding: 0ex 0ex 0ex 0ex;
+    border-width: .3ex 0ex .3ex 0px;
+    border-style: solid;
+    border-color: #ccc;
+    float: left;
+    background-color: #000;
+    color: #fff;
+    line-height: 9ex;
+    voice-family: "\"}\"";
+    voice-family: inherit;
+    height: 9ex;
+}
+
+body>#Banner {
+    height: 9ex;
+}
+
+#Content {
+    margin: 0;
+    padding: 0ex 0ex 0ex 0ex;
+    width: 99%;
+    color: #333;
+    background-color: #FFF;
+    border-width: 0;
+}
+
+#Separator {
+    clear:both;
+    margin: 0;
+    height:0;
+}
+
+#Main {
+    margin: 0 auto;
+    padding: 1ex;
+    color: #333;
+    background-color: #FFF;
+    border-width: 1ex 0ex 2ex 0px;
+    border-style: solid;
+    border-color: #fff;
+}
+
+#Sidebar {
+    float: left;
+    background:inherit;
+    width: 30%;
+}
+
+#MainImage {
+    float: left;
+    background:inherit;
+    text-align:center;
+    width: 50%;
+}
+
+#Catalog {
+    padding: 1ex;
+    background:inherit;
+    text-align:center;
+}
+
+#Catalog input[type="submit"]{
+    padding: .3ex;
+    color: #fff;
+    background-color: #005e21;
+    text-decoration: none;
+    font-family: helvetica, tahoma, arial, verdana, sans-serif;
+    font-size: 1.5ex;
+    border-width:0;
+}
+#Catalog input[type="submit"]:hover {
+    color: #000;
+    background-color: #54c07a;
+    cursor:pointer;
+}
+
+#Catalog table{
+    margin-left:auto;
+    margin-right:auto;
+}
+
+#BackLink{
+    padding: 1ex;
+    float: right;
+    border-width: .1ex 0ex .1ex 0px;
+    border-style: solid;
+    border-color: #000;
+}
+
+#Cart{
+    width: 69.99%;
+    float: left;
+    background-color:#fff;
+}
+
+#MyList{
+    width: 30%;
+    float: left;
+    background-color:#ccc;
+    text-align:left;
+}
+
+/* ===== 悬浮窗专用 ===== */
+#productHoverTip {
+    position: fixed;
+    z-index: 9999;
+    background: #f9f9f9;
+    border: 1px solid #aaa;
+    box-shadow: 0 8px 16px rgba(0,0,0,.2);
+    border-radius: 4px;
+    padding: 0;
+    min-width: 200px;
+    max-width: 300px;
+    font-size: 10px;
+}
+
+#productHoverTip h4 {
+    margin: 0;
+    padding: 8px 10px;
+    background: #e2e2e2;
+    border-bottom: 1px solid #aaa;
+    font-size: 12px;
+    color: #333;
+}
+
+#productHoverTip .ht-product-list {
+    padding: 5px 0;
+}
+
+#productHoverTip .ht-product-item {
+    list-style: none;
+    height: 20px;
+    line-height: 20px;
+    padding: 0 10px;
+    border-bottom: 1px solid #ddd;
+    color: #005e21;
+    cursor: pointer;
+}
+
+#productHoverTip .ht-product-item:last-child {
+    border-bottom: none;
+}
+
+#productHoverTip .ht-product-id {
+    font-weight: bold;
+    color: #005e21;
+}
+
+#productHoverTip .ht-product-name {
+    font-size: 0.9em;
+    color: #333;
+}
+
+#productHoverTip .loading {
+    text-align: center;
+    padding: 10px;
+    color: #666;
+    font-style: italic;
+}
+/* ===== 管理端样式 ===== */
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.admin-table th {
+    background: #005e21;
+    color: #fff;
+    padding: 12px;
+    text-align: left;
+    font-weight: bold;
+}
+
+.admin-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #ddd;
+    background: #fff;
+}
+
+.admin-table tr:hover td {
+    background: #f5f5f5;
+}
+
+.admin-table tr:nth-child(even) td {
+    background: #fafafa;
+}
+
+.admin-table tr:nth-child(even):hover td {
+    background: #f0f0f0;
+}
+
+.admin-action-btn {
+    display: inline-block;
+    padding: 5px 12px;
+    margin: 2px;
+    font-size: 12px;
+    text-decoration: none;
+    border-radius: 3px;
+    color: #fff;
+}
+
+.admin-action-btn.edit {
+    background: #005e21;
+}
+
+.admin-action-btn.edit:hover {
+    background: #54c07a;
+}
+
+.admin-action-btn.delete {
+    background: #c0392b;
+}
+
+.admin-action-btn.delete:hover {
+    background: #e74c3c;
+}
+
+.admin-action-btn.view {
+    background: #2980b9;
+}
+
+.admin-action-btn.view:hover {
+    background: #3498db;
+}
+
+.admin-form-group {
+    margin-bottom: 15px;
+}
+
+.admin-form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #333;
+}
+
+.admin-form-group input,
+.admin-form-group select,
+.admin-form-group textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    font-size: 14px;
+}
+
+.admin-form-group input:focus,
+.admin-form-group select:focus,
+.admin-form-group textarea:focus {
+    border-color: #005e21;
+    outline: none;
+}
+
+.admin-submit-btn {
+    padding: 10px 30px;
+    background: #005e21;
+    color: #fff;
+    border: none;
+    border-radius: 3px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.admin-submit-btn:hover {
+    background: #54c07a;
+}
+
+.admin-alert {
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 3px;
+}
+
+.admin-alert.success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.admin-alert.error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.admin-alert.warning {
+    background: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeaa7;
+}

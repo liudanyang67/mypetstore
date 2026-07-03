@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common/layout :: head('Category List')}"></head>
+<body>
+
+<div th:replace="~{common/layout :: header}"></div>
+
+<div id="Content">
+    <div id="Catalog">
+        <h2>Category List</h2>
+        <a th:href="@{/admin/product/addCategory}">Add New Category</a>
+        <table>
+            <tr>
+                <th>Category ID</th><th>Name</th><th>Action</th>
+            </tr>
+            <tr th:each="cat : ${categoryList}">
+                <td th:text="${cat.categoryId}"></td>
+                <td th:text="${cat.name}"></td>
+                <td>
+                    <a th:href="@{/admin/product/editCategory(categoryId=${cat.categoryId})}">Edit</a>
+                    <a th:href="@{/admin/product/deleteCategory(categoryId=${cat.categoryId})}" onclick="return confirm('Delete?')">Delete</a>
+                </td>
+            </tr>
+        </table>
+        <a th:href="@{/admin/index}">Back to Dashboard</a>
+    </div>
+</div>
+
+<div th:replace="~{common/layout :: footer}"></div>
+</body>
+</html>

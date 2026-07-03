@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common/layout :: head('Order List')}"></head>
+<body>
+
+<div th:replace="~{common/layout :: header}"></div>
+
+<div id="Content">
+    <div id="Catalog">
+        <h2>Order List</h2>
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Username</th>
+                    <th>Date</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="order : ${orders}">
+                    <td th:text="${order.orderId}"></td>
+                    <td th:text="${order.username}"></td>
+                    <td th:text="${#dates.format(order.orderDate, 'yyyy-MM-dd HH:mm')}"></td>
+                    <td th:text="${'$' + order.totalPrice}"></td>
+                    <td>
+                        <span th:if="${order.status == 'P'}" style="color: orange; font-weight: bold;">Pending</span>
+                        <span th:if="${order.status == 'S'}" style="color: blue; font-weight: bold;">Shipped</span>
+                        <span th:if="${order.status == 'C' or order.status == 'R'}" style="color: green; font-weight: bold;">Completed</span>
+                        <span th:if="${order.status == 'Q'}" style="color: red; font-weight: bold;">Cancelled</span>
+                        <span th:if="${order.status != 'P' and order.status != 'S' and order.status != 'C' and order.status != 'R' and order.status != 'Q'}" th:text="${order.status}"></span>
+                    </td>
+                    <td>
+                        <a th:href="@{/admin/order/view(orderId=${order.orderId})}" class="admin-action-btn view">View</a>
+                        
+                        <!-- Ship button - only show when status is Pending -->
+                        <a th:if="${order.status == 'P'}" 
+                           th:href="@{/admin/order/ship(orderId=${order.orderId})}" 
+                           class="admin-action-btn ship"
+                           onclick="return confirm('Confirm to ship this order?')">
+                           Ship
+                        </a>
+                        
+                        <!-- Status update form for other status changes -->
+                        <form th:action="@{/admin/order/updateStatus}" method="post" style="display:inline">
+                            <input type="hidden" name="orderId" th:value="${order.orderId}" />
+                            <select name="status" onchange="this.form.submit()">
+                                <option value="P" th:selected="${order.status == 'P'}">Pending</option>
+                                <option value="S" th:selected="${order.status == 'S'}">Shipped</option>
+                                <option value="C" th:selected="${order.status == 'C'}">Completed</option>
+                                <option value="R" th:selected="${order.status == 'R'}">Received</option>
+                                <option value="Q" th:selected="${order.status == 'Q'}">Cancelled</option>
+                            </select>
+                        </form>
+                        
+                        <a th:href="@{/admin/order/delete(orderId=${order.orderId})}" 
+                           class="admin-action-btn delete" 
+                           onclick="return confirm('Delete order?')">Delete</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <div style="margin-top: 20px;">
+            <a th:href="@{/admin/index}" class="admin-btn admin-btn-secondary">Back to Admin Panel</a>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{common/layout :: footer}"></div>
+
+<style>
+    .admin-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        background: #fff;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .admin-table thead {
+        background: #005e21;
+        color: #fff;
+    }
+    
+    .admin-table th,
+    .admin-table td {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+    }
+    
+    .admin-table tbody tr:hover {
+        background-color: #f5f5f5;
+    }
+    
+    .admin-action-btn {
+        display: inline-block;
+        padding: 6px 12px;
+        margin: 2px;
+        color: #fff !important;
+        text-decoration: none;
+        border-radius: 3px;
+        font-size: 13px;
+        font-weight: bold;
+        transition: background 0.3s;
+    }
+    
+    .admin-action-btn.view {
+        background: #3498db;
+    }
+    
+    .admin-action-btn.view:hover {
+        background: #2980b9;
+    }
+    
+    .admin-action-btn.ship {
+        background: #e67e22;
+    }
+    
+    .admin-action-btn.ship:hover {
+        background: #d35400;
+    }
+    
+    .admin-action-btn.delete {
+        background: #e74c3c;
+    }
+    
+    .admin-action-btn.delete:hover {
+        background: #c0392b;
+    }
+    
+    .admin-btn {
+        display: inline-block;
+        padding: 10px 20px;
+        background: #005e21;
+        color: #fff !important;
+        text-decoration: none;
+        border-radius: 3px;
+        font-weight: bold;
+        transition: background 0.3s;
+    }
+    
+    .admin-btn-secondary {
+        background: #666;
+    }
+    
+    .admin-btn-secondary:hover {
+        background: #888;
+    }
+    
+    select {
+        padding: 5px;
+        border: 1px solid #ddd;
+        border-radius: 3px;
+        cursor: pointer;
+    }
+</style>
+</body>
+</html>

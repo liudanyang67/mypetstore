@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common/layout :: head('PETSTORE - New Order')}"></head>
+<body>
+
+<div th:replace="~{common/layout :: header}"></div>
+
+<div id="Content">
+    <div id="BackLink">
+        <a th:href="@{/cart}">Return to Shopping Cart</a>
+    </div>
+
+    <div id="Catalog">
+        <!-- 显示错误信息 -->
+        <div th:if="${errorMsg}" style="color: red; font-weight: bold; margin-bottom: 15px; padding: 10px; border: 1px solid red; background-color: #ffe6e6;">
+            <span th:text="${errorMsg}"></span>
+        </div>
+
+        <form th:action="@{/newOrder}" method="post" onsubmit="return validateOrderForm()">
+            <table>
+                <tr>
+                    <th colspan=2>Payment Details</th>
+                </tr>
+                <tr>
+                    <td>Card Number: <span style="color:red">*</span></td>
+                    <td><input type="text" name="order.creditCard" th:value="${order.creditCard}" required /></td>
+                </tr>
+                <tr>
+                    <td>Expiry Date (MM/YYYY): <span style="color:red">*</span></td>
+                    <td><input type="text" name="order.expiryDate" th:value="${order.expiryDate}" required /></td>
+                </tr>
+                <tr>
+                    <th colspan=2>Billing Address</th>
+                </tr>
+
+                <tr>
+                    <td>First name: <span style="color:red">*</span></td>
+                    <td><input type="text" name="order.billToFirstName" th:value="${order.billToFirstName}" required /></td>
+                </tr>
+                <tr>
+                    <td>Last name: <span style="color:red">*</span></td>
+                    <td><input type="text" name="order.billToLastName" th:value="${order.billToLastName}" required /></td>
+                </tr>
+                <tr>
+                    <td>Address 1: <span style="color:red">*</span></td>
+                    <td><input type="text" size="40" name="order.billAddress1" th:value="${order.billAddress1}" required /></td>
+                </tr>
+                <tr>
+                    <td>Address 2:</td>
+                    <td><input type="text" size="40" name="order.billAddress2" th:value="${order.billAddress2}" /></td>
+                </tr>
+                <tr>
+                    <td>City: <span style="color:red">*</span></td>
+                    <td><input type="text" name="order.billCity" th:value="${order.billCity}" required /></td>
+                </tr>
+                <tr>
+                    <td>State: <span style="color:red">*</span></td>
+                    <td><input type="text" size="4" name="order.billState" th:value="${order.billState}" required /></td>
+                </tr>
+                <tr>
+                    <td>Zip: <span style="color:red">*</span></td>
+                    <td><input type="text" size="10" name="order.billZip" th:value="${order.billZip}" required /></td>
+                </tr>
+                <tr>
+                    <td>Country: <span style="color:red">*</span></td>
+                    <td><input type="text" size="15" name="order.billCountry" th:value="${order.billCountry}" required /></td>
+                </tr>
+
+                <tr>
+                    <td colspan=2>
+                        <input type="checkbox" name="shippingAddressRequired" />
+                        Ship to different address...
+                    </td>
+                </tr>
+            </table>
+
+            <input type="submit" name="newOrder" value="Continue" />
+        </form>
+    </div>
+</div>
+
+<div th:replace="~{common/layout :: footer}"></div>
+
+<script>
+function validateOrderForm() {
+    // 获取所有必填字段
+    var creditCard = document.querySelector('input[name="order.creditCard"]').value.trim();
+    var expiryDate = document.querySelector('input[name="order.expiryDate"]').value.trim();
+    var billToFirstName = document.querySelector('input[name="order.billToFirstName"]').value.trim();
+    var billToLastName = document.querySelector('input[name="order.billToLastName"]').value.trim();
+    var billAddress1 = document.querySelector('input[name="order.billAddress1"]').value.trim();
+    var billCity = document.querySelector('input[name="order.billCity"]').value.trim();
+    var billState = document.querySelector('input[name="order.billState"]').value.trim();
+    var billZip = document.querySelector('input[name="order.billZip"]').value.trim();
+    var billCountry = document.querySelector('input[name="order.billCountry"]').value.trim();
+    
+    // 验证必填字段
+    if (!creditCard) {
+        alert('请填写卡号');
+        return false;
+    }
+    
+    if (!expiryDate) {
+        alert('请填写有效期');
+        return false;
+    }
+    
+    if (!billToFirstName) {
+        alert('请填写名字');
+        return false;
+    }
+    
+    if (!billToLastName) {
+        alert('请填写姓氏');
+        return false;
+    }
+    
+    if (!billAddress1) {
+        alert('请填写地址1');
+        return false;
+    }
+    
+    if (!billCity) {
+        alert('请填写城市');
+        return false;
+    }
+    
+    if (!billState) {
+        alert('请填写州/省');
+        return false;
+    }
+    
+    if (!billZip) {
+        alert('请填写邮编');
+        return false;
+    }
+    
+    if (!billCountry) {
+        alert('请填写国家');
+        return false;
+    }
+    
+    return true;
+}
+</script>
+
+</body>
+</html>

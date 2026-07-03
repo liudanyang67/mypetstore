@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common/layout :: head('Admin Login')}"></head>
+<body>
+
+<div th:replace="~{common/layout :: header}"></div>
+
+<div id="Content">
+    <div id="Catalog">
+        <h2>Admin Login</h2>
+        <form th:action="@{/admin/login}" method="post">
+            <p th:if="${error}" style="color:red" th:text="${error}"></p>
+            <p>Username: <input type="text" name="username" /></p>
+            <p>Password: <input type="password" name="password" /></p>
+            <input type="submit" value="Login" />
+        </form>
+    </div>
+</div>
+
+<div th:replace="~{common/layout :: footer}"></div>
+</body>
+</html>

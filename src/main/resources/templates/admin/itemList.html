@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common/layout :: head('Item List')}"></head>
+<body>
+
+<div th:replace="~{common/layout :: header}"></div>
+
+<div id="Content">
+    <div id="Catalog">
+        <h2>商品项管理</h2>
+        <a th:href="@{/admin/product/addItem}" class="admin-btn" style="margin-bottom: 15px; display: inline-block;">添加新商品项</a>
+
+        <table class="admin-table">
+            <tr>
+                <th>商品项ID</th>
+                <th>价格</th>
+                <th>库存数量</th>
+                <th>状态</th>
+                <th>操作</th>
+            </tr>
+            <tr th:each="item : ${items}">
+                <td th:text="${item.itemId}"></td>
+                <td th:text="${item.listPrice}"></td>
+                <td th:text="${item.quantity}"></td>
+                <td th:text="${item.status}" th:style="${item.status == 'P'} ? 'color: green;' : 'color: red;'"></td>
+                <td>
+                    <a th:href="@{/admin/product/editItem(itemId=${item.itemId})}" class="admin-action-btn edit">编辑</a>
+                    <a th:href="@{/admin/product/deleteItem(itemId=${item.itemId})}" class="admin-action-btn delete" onclick="return confirm('确定删除此商品项？')">删除</a>
+
+                    <form th:action="@{/admin/product/updateInventory}" method="post" style="display:inline">
+                        <input type="hidden" name="itemId" th:value="${item.itemId}"/>
+                        <input type="number" name="quantity" min="0" style="width:60px;" placeholder="新数量"/>
+                        <input type="submit" value="设置数量"/>
+                    </form>
+
+                    <a th:href="@{/admin/product/toggleItemStatus(itemId=${item.itemId}, currentStatus=${item.status})}"
+                       th:class="${item.status == 'P'} ? 'admin-action-btn delete' : 'admin-action-btn edit'"
+                       th:text="${item.status == 'P'} ? '下架' : '上架'"
+                       onclick="return confirm('确认更改商品状态？')">
+                    </a>
+                </td>
+            </tr>
+        </table>
+
+        <a th:href="@{/admin/index}" class="admin-btn" style="margin-top: 20px; display: inline-block;">返回管理首页</a>
+    </div>
+</div>
+
+<div th:replace="~{common/layout :: footer}"></div>
+</body>
+</html>

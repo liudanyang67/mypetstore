@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="csu.web.mypetstore.persistence.CategoryDao">
+
+    <resultMap id="categoryResultMap" type="Category">
+        <id column="CATID" property="categoryId"/>
+        <result column="NAME" property="name"/>
+        <result column="DESCN" property="description"/>
+    </resultMap>
+
+    <select id="getCategoryList" resultMap="categoryResultMap">
+        SELECT CATID, NAME, DESCN
+        FROM CATEGORY
+    </select>
+
+    <select id="getCategory" resultMap="categoryResultMap">
+        SELECT CATID, NAME, DESCN
+        FROM CATEGORY
+        WHERE CATID = #{categoryId}
+    </select>
+    <!-- 查询所有分类（后台用） -->
+    <select id="getAllCategories" resultMap="categoryResultMap">
+        SELECT CATID, NAME, DESCN FROM CATEGORY
+    </select>
+
+    <insert id="insertCategory" parameterType="Category">
+        INSERT INTO CATEGORY (CATID, NAME, DESCN) VALUES (#{categoryId}, #{name}, #{description})
+    </insert>
+
+    <update id="updateCategory" parameterType="Category">
+        UPDATE CATEGORY SET NAME = #{name}, DESCN = #{description} WHERE CATID = #{categoryId}
+    </update>
+
+    <delete id="deleteCategory">
+        DELETE FROM CATEGORY WHERE CATID = #{categoryId}
+    </delete>
+</mapper>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common/layout :: head('Order Detail')}"></head>
+<body>
+
+<div th:replace="~{common/layout :: header}"></div>
+
+<div id="Content">
+    <div id="Catalog">
+        <h2>Order #<span th:text="${order.orderId}"></span></h2>
+        <table>
+            <tr><th>Order Date</th><td th:text="${order.orderDate}"></td></tr>
+            <tr><th>Username</th><td th:text="${order.username}"></td></tr>
+            <tr><th>Status</th>
+                <td>
+                    <span th:if="${order.status == 'P'}" style="color: orange; font-weight: bold;">Pending</span>
+                    <span th:if="${order.status == 'S'}" style="color: blue; font-weight: bold;">Shipped</span>
+                    <span th:if="${order.status == 'C' or order.status == 'R'}" style="color: green; font-weight: bold;">Completed</span>
+                    <span th:if="${order.status == 'Q'}" style="color: red; font-weight: bold;">Cancelled</span>
+                    <span th:if="${order.status != 'P' and order.status != 'S' and order.status != 'C' and order.status != 'R' and order.status != 'Q'}" th:text="${order.status}"></span>
+                </td>
+            </tr>
+            <tr><th>Total Price</th><td th:text="${'$' + order.totalPrice}"></td></tr>
+        </table>
+
+        <h3>Billing Address</h3>
+        <table>
+            <tr><td><span th:text="${order.billToFirstName} + ' ' + ${order.billToLastName}"></span></td></tr>
+            <tr><td th:text="${order.billAddress1}"></td></tr>
+            <tr th:if="${order.billAddress2}"><td th:text="${order.billAddress2}"></td></tr>
+            <tr><td th:text="${order.billCity} + ', ' + ${order.billState} + ' ' + ${order.billZip}"></td></tr>
+            <tr><td th:text="${order.billCountry}"></td></tr>
+        </table>
+
+        <h3>Shipping Address</h3>
+        <table>
+            <tr><td><span th:text="${order.shipToFirstName} + ' ' + ${order.shipToLastName}"></span></td></tr>
+            <tr><td th:text="${order.shipAddress1}"></td></tr>
+            <tr th:if="${order.shipAddress2}"><td th:text="${order.shipAddress2}"></td></tr>
+            <tr><td th:text="${order.shipCity} + ', ' + ${order.shipState} + ' ' + ${order.shipZip}"></td></tr>
+            <tr><td th:text="${order.shipCountry}"></td></tr>
+        </table>
+
+        <h3>Line Items</h3>
+        <table>
+            <tr><th>Item ID</th><th>Description</th><th>Quantity</th><th>Unit Price</th><th>Total</th></tr>
+            <tr th:each="li : ${order.lineItems}">
+                <td th:text="${li.itemId}"></td>
+                <td th:text="${li.item != null ? li.item.attribute1 + ' ' + li.item.product.name : ''}"></td>
+                <td th:text="${li.quantity}"></td>
+                <td th:text="${'$' + li.unitPrice}"></td>
+                <td th:text="${'$' + li.total}"></td>
+            </tr>
+        </table>
+
+        <a th:href="@{/admin/order/list}">Back to Orders</a>
+    </div>
+</div>
+
+<div th:replace="~{common/layout :: footer}"></div>
+</body>
+</html>

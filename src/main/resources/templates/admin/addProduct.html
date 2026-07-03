@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common/layout :: head('Add Product')}"></head>
+<body>
+
+<div th:replace="~{common/layout :: header}"></div>
+
+<div id="Content">
+  <div id="Catalog">
+    <h2>Add Product</h2>
+    <form th:action="@{/admin/product/addProduct}" method="post">
+      <table>
+        <tr>
+          <td>Product ID:</td>
+          <td><input type="text" name="productId" required/></td>
+        </tr>
+        <tr>
+          <td>Name:</td>
+          <td><input type="text" name="name" required/></td>
+        </tr>
+        <tr>
+          <td>Description:</td>
+          <td><input type="text" name="description" required/></td>
+        </tr>
+        <tr>
+          <td>Category:</td>
+          <td>
+            <select name="categoryId">
+              <option th:each="cat : ${categories}" th:value="${cat.categoryId}" th:text="${cat.name}"></option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <input type="submit" value="Save"/>
+            <a th:href="@{/admin/product/productList}">Cancel</a>
+          </td>
+        </tr>
+      </table>
+    </form>
+  </div>
+</div>
+
+<div th:replace="~{common/layout :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common/layout :: head('PETSTORE - View Order')}"></head>
+<body>
+
+<div th:replace="~{common/layout :: header}"></div>
+
+<div id="Content">
+    <div id="Catalog">
+        <h2>Order #<span th:text="${order.orderId}"></span></h2>
+
+        <table>
+            <tr>
+                <th>Order Date</th>
+                <td th:text="${#dates.format(order.orderDate, 'yyyy-MM-dd HH:mm:ss')}"></td>
+            </tr>
+            <tr>
+                <th>Status</th>
+                <td>
+                    <span th:if="${order.status == 'P'}" style="color: orange; font-weight: bold;">Pending</span>
+                    <span th:if="${order.status == 'S'}" style="color: blue; font-weight: bold;">Shipped</span>
+                    <span th:if="${order.status == 'C' or order.status == 'R'}" style="color: green; font-weight: bold;">Completed</span>
+                    <span th:if="${order.status == 'Q'}" style="color: red; font-weight: bold;">Cancelled</span>
+                    <span th:if="${order.status != 'P' and order.status != 'S' and order.status != 'C' and order.status != 'R' and order.status != 'Q'}" th:text="${order.status}"></span>
+                </td>
+            </tr>
+        </table>
+
+        <h3>Billing Address</h3>
+        <table>
+            <tr>
+                <th>First Name:</th>
+                <td th:text="${order.billToFirstName}"></td>
+            </tr>
+            <tr>
+                <th>Last Name:</th>
+                <td th:text="${order.billToLastName}"></td>
+            </tr>
+            <tr>
+                <th>Address 1:</th>
+                <td th:text="${order.billAddress1}"></td>
+            </tr>
+            <tr th:if="${order.billAddress2 != null and order.billAddress2 != ''}">
+                <th>Address 2:</th>
+                <td th:text="${order.billAddress2}"></td>
+            </tr>
+            <tr>
+                <th>City:</th>
+                <td th:text="${order.billCity}"></td>
+            </tr>
+            <tr>
+                <th>State:</th>
+                <td th:text="${order.billState}"></td>
+            </tr>
+            <tr>
+                <th>Zip:</th>
+                <td th:text="${order.billZip}"></td>
+            </tr>
+            <tr>
+                <th>Country:</th>
+                <td th:text="${order.billCountry}"></td>
+            </tr>
+        </table>
+
+        <h3>Shipping Address</h3>
+        <table>
+            <tr>
+                <th>First Name:</th>
+                <td th:text="${order.shipToFirstName}"></td>
+            </tr>
+            <tr>
+                <th>Last Name:</th>
+                <td th:text="${order.shipToLastName}"></td>
+            </tr>
+            <tr>
+                <th>Address 1:</th>
+                <td th:text="${order.shipAddress1}"></td>
+            </tr>
+            <tr th:if="${order.shipAddress2 != null and order.shipAddress2 != ''}">
+                <th>Address 2:</th>
+                <td th:text="${order.shipAddress2}"></td>
+            </tr>
+            <tr>
+                <th>City:</th>
+                <td th:text="${order.shipCity}"></td>
+            </tr>
+            <tr>
+                <th>State:</th>
+                <td th:text="${order.shipState}"></td>
+            </tr>
+            <tr>
+                <th>Zip:</th>
+                <td th:text="${order.shipZip}"></td>
+            </tr>
+            <tr>
+                <th>Country:</th>
+                <td th:text="${order.shipCountry}"></td>
+            </tr>
+        </table>
+
+        <h3>Payment</h3>
+        <table>
+            <tr>
+                <th>Card Type:</th>
+                <td th:text="${order.cardType}"></td>
+            </tr>
+            <tr>
+                <th>Card Number:</th>
+                <td th:text="${order.creditCard}"></td>
+            </tr>
+            <tr>
+                <th>Expiry Date:</th>
+                <td th:text="${order.expiryDate}"></td>
+            </tr>
+        </table>
+
+        <h3>Line Items</h3>
+        <table>
+            <tr>
+                <th>Item ID</th>
+                <th>Description</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Total</th>
+            </tr>
+            <tr th:each="lineItem : ${order.lineItems}">
+                <td>
+                    <a th:href="@{/itemForm(itemId=${lineItem.itemId})}" th:text="${lineItem.itemId}"></a>
+                </td>
+                <td>
+                    <span th:if="${lineItem.item != null}">
+                        <span th:text="${lineItem.item.attribute1}"></span>
+                        <span th:text="${lineItem.item.attribute2 != null ? ' ' + lineItem.item.attribute2 : ''}"></span>
+                        <span th:text="${lineItem.item.attribute3 != null ? ' ' + lineItem.item.attribute3 : ''}"></span>
+                        <span th:text="${lineItem.item.attribute4 != null ? ' ' + lineItem.item.attribute4 : ''}"></span>
+                        <span th:text="${lineItem.item.attribute5 != null ? ' ' + lineItem.item.attribute5 : ''}"></span>
+                        <span th:text="${lineItem.item.product != null ? ' - ' + lineItem.item.product.name : ''}"></span>
+                    </span>
+                    <span th:if="${lineItem.item == null}" th:text="${lineItem.itemId}"></span>
+                </td>
+                <td th:text="${lineItem.quantity}"></td>
+                <td th:text="${'$' + lineItem.unitPrice}"></td>
+                <td th:text="${'$' + lineItem.total}"></td>
+            </tr>
+            <tr>
+                <td colspan="4" style="text-align: right;"><b>Total:</b></td>
+                <td><b><span th:text="${'$' + order.totalPrice}"></span></b></td>
+            </tr>
+        </table>
+
+        <div style="margin-top: 30px; text-align: center;">
+            <a th:href="@{/mainForm}" class="Button">Return to Home Page</a>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{common/layout :: footer}"></div>
+
+</body>
+</html>

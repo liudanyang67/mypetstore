@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="csu.web.mypetstore.persistence.AccountDao">
+
+    <resultMap id="accountResultMap" type="Account">
+        <id column="USERNAME" property="username"/>
+        <result column="PASSWORD" property="password"/>
+        <result column="EMAIL" property="email"/>
+        <result column="FIRSTNAME" property="firstName"/>
+        <result column="LASTNAME" property="lastName"/>
+        <result column="STATUS" property="status"/>
+        <result column="ADDR1" property="address1"/>
+        <result column="ADDR2" property="address2"/>
+        <result column="CITY" property="city"/>
+        <result column="STATE" property="state"/>
+        <result column="ZIP" property="zip"/>
+        <result column="COUNTRY" property="country"/>
+        <result column="PHONE" property="phone"/>
+        <result column="LANGPREF" property="languagePreference"/>
+        <result column="FAVCATEGORY" property="favouriteCategoryId"/>
+        <result column="MYLISTOPT" property="listOption"/>
+        <result column="BANNEROPT" property="bannerOption"/>
+        <result column="BANNERNAME" property="bannerName"/>
+        <result column="ROLE" property="role"/>
+    </resultMap>
+
+    <!-- 查询账户信息（根据用户名） -->
+    <select id="getAccountByUsername" parameterType="string" resultMap="accountResultMap">
+        SELECT SIGNON.USERNAME, ACCOUNT.EMAIL, ACCOUNT.FIRSTNAME, ACCOUNT.LASTNAME, ACCOUNT.STATUS,
+               ACCOUNT.ADDR1 AS address1, ACCOUNT.ADDR2 AS address2, ACCOUNT.CITY, ACCOUNT.STATE, ACCOUNT.ZIP,
+               ACCOUNT.COUNTRY, ACCOUNT.PHONE,
+               PROFILE.LANGPREF, PROFILE.FAVCATEGORY, PROFILE.MYLISTOPT, PROFILE.BANNEROPT,
+               BANNERDATA.BANNERNAME
+
+        FROM ACCOUNT
+        INNER JOIN SIGNON ON SIGNON.USERNAME = ACCOUNT.USERID
+        INNER JOIN PROFILE ON PROFILE.USERID = ACCOUNT.USERID
+        LEFT JOIN BANNERDATA ON PROFILE.FAVCATEGORY = BANNERDATA.FAVCATEGORY
+        WHERE ACCOUNT.USERID = #{username}
+    </select>
+
+    <!-- 查询账户信息（根据用户名和密码） -->
+    <select id="getAccountByUsernameAndPassword" parameterType="Account" resultMap="accountResultMap">
+        SELECT SIGNON.USERNAME, ACCOUNT.EMAIL, ACCOUNT.FIRSTNAME, ACCOUNT.LASTNAME, ACCOUNT.STATUS,
+               ACCOUNT.ADDR1 AS address1, ACCOUNT.ADDR2 AS address2, ACCOUNT.CITY, ACCOUNT.STATE, ACCOUNT.ZIP,
+               ACCOUNT.COUNTRY, ACCOUNT.PHONE,
+               PROFILE.LANGPREF, PROFILE.FAVCATEGORY, PROFILE.MYLISTOPT, PROFILE.BANNEROPT,
+               BANNERDATA.BANNERNAME,ACCOUNT.ROLE
+        FROM ACCOUNT
+        INNER JOIN SIGNON ON SIGNON.USERNAME = ACCOUNT.USERID
+        INNER JOIN PROFILE ON PROFILE.USERID = ACCOUNT.USERID
+        LEFT JOIN BANNERDATA ON PROFILE.FAVCATEGORY = BANNERDATA.FAVCATEGORY
+        WHERE ACCOUNT.USERID = #{username}
+          AND SIGNON.PASSWORD = #{password}
+    </select>
+
+    <!-- 更新账户信息 -->
+    <update id="updateAccount" parameterType="Account">
+        UPDATE ACCOUNT
+        SET email=#{email}, firstname=#{firstName}, lastname=#{lastName},
+            addr1=#{address1}, addr2=#{address2}, city=#{city}, state=#{state},
+            zip=#{zip}, country=#{country}, phone=#{phone}
+        WHERE userid=#{username}
+    </update>
+
+    <!-- 更新用户配置 -->
+    <update id="updateProfile" parameterType="Account">
+        UPDATE PROFILE
+        SET langpref=#{languagePreference}, favcategory=#{favouriteCategoryId},
+            mylistopt=#{listOption}, banneropt=#{bannerOption}
+        WHERE userid=#{username}
+    </update>
+
+    <!-- 更新登录凭证 -->
+    <update id="updateSignon" parameterType="Account">
+        UPDATE SIGNON SET password=#{password} WHERE username=#{username}
+    </update>
+
+    <!-- 插入账户 -->
+    <insert id="insertAccount" parameterType="Account">
+        INSERT INTO ACCOUNT (userid, email, firstname, lastname, status, addr1, addr2, city, state, zip, country, phone)
+        VALUES (#{username}, #{email}, #{firstName}, #{lastName}, 1, #{address1}, #{address2}, #{city}, #{state}, #{zip}, #{country}, #{phone})
+    </insert>
+
+    <!-- 插入用户配置 -->
+    <insert id="insertProfile" parameterType="Account">
+        INSERT INTO PROFILE (userid, langpref, favcategory, mylistopt, banneropt)
+        VALUES (#{username}, #{languagePreference}, #{favouriteCategoryId}, #{listOption}, #{bannerOption})
+    </insert>
+
+    <!-- 插入登录凭证 -->
+    <insert id="insertSignon" parameterType="Account">
+        INSERT INTO SIGNON (username, password)
+        VALUES (#{username}, #{password})
+    </insert>
+
+    <!-- 查询所有用户（后台管理） -->
+    <select id="getAllAccounts" resultMap="accountResultMap">
+        SELECT SIGNON.USERNAME, ACCOUNT.EMAIL, ACCOUNT.FIRSTNAME, ACCOUNT.LASTNAME, ACCOUNT.STATUS,
+               ACCOUNT.ADDR1 AS address1, ACCOUNT.ADDR2 AS address2, ACCOUNT.CITY, ACCOUNT.STATE, ACCOUNT.ZIP,
+               ACCOUNT.COUNTRY, ACCOUNT.PHONE,
+               PROFILE.LANGPREF, PROFILE.FAVCATEGORY, PROFILE.MYLISTOPT, PROFILE.BANNEROPT,
+               BANNERDATA.BANNERNAME, ACCOUNT.ROLE,ACCOUNT.ROLE
+
+        FROM ACCOUNT
+                 INNER JOIN SIGNON ON SIGNON.USERNAME = ACCOUNT.USERID
+                 INNER JOIN PROFILE ON PROFILE.USERID = ACCOUNT.USERID
+                 LEFT JOIN BANNERDATA ON PROFILE.FAVCATEGORY = BANNERDATA.FAVCATEGORY
+    </select>
+
+    <!-- 管理员更新用户信息（不修改密码和role） -->
+    <update id="updateAccountByAdmin" parameterType="Account">
+        UPDATE ACCOUNT
+        SET email=#{email}, firstname=#{firstName}, lastname=#{lastName},
+            addr1=#{address1}, addr2=#{address2}, city=#{city}, state=#{state},
+            zip=#{zip}, country=#{country}, phone=#{phone}
+        WHERE userid=#{username}
+    </update>
+
+    <!-- 重置密码（直接更新 signon 表） -->
+    <update id="resetPassword">
+        UPDATE SIGNON SET password = #{newPassword} WHERE username = #{username}
+    </update>
+
+    <update id="updateUserStatus">
+        UPDATE ACCOUNT SET STATUS = #{status} WHERE USERID = #{username}
+    </update>
+</mapper>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="csu.web.mypetstore.persistence.ItemDao">
+
+    <resultMap id="itemResultMap" type="Item">
+        <id column="ITEMID" property="itemId"/>
+        <result column="LISTPRICE" property="listPrice"/>
+        <result column="UNITCOST" property="unitCost"/>
+        <result column="SUPPLIER" property="supplierId"/>
+        <result column="STATUS" property="status"/>
+        <result column="ATTR1" property="attribute1"/>
+        <result column="ATTR2" property="attribute2"/>
+        <result column="ATTR3" property="attribute3"/>
+        <result column="ATTR4" property="attribute4"/>
+        <result column="ATTR5" property="attribute5"/>
+        <result column="QTY" property="quantity"/>
+        <association property="product" javaType="Product">
+            <id column="PRODUCTID" property="productId"/>
+            <result column="PNAME" property="name"/>
+            <result column="PDESCN" property="description"/>
+            <result column="PCATEGORY" property="categoryId"/>
+        </association>
+    </resultMap>
+
+    <update id="updateInventoryQuantity">
+        UPDATE INVENTORY
+        SET QTY = QTY - #{increment}
+        WHERE ITEMID = #{itemId}
+    </update>
+
+    <select id="getInventoryQuantity" resultType="integer">
+        SELECT QTY
+        FROM INVENTORY
+        WHERE ITEMID = #{itemId}
+    </select>
+
+    <select id="getItemListByProduct" resultMap="itemResultMap">
+        SELECT I.ITEMID, I.LISTPRICE, I.UNITCOST, I.SUPPLIER, I.STATUS,
+        I.ATTR1, I.ATTR2, I.ATTR3, I.ATTR4, I.ATTR5,
+        P.PRODUCTID, P.NAME AS PNAME, P.DESCN AS PDESCN, P.CATEGORY AS PCATEGORY
+        FROM ITEM I, PRODUCT P
+        WHERE P.PRODUCTID = I.PRODUCTID
+        AND I.PRODUCTID = #{productId}
+    </select>
+
+    <select id="getItem" resultMap="itemResultMap">
+        SELECT I.ITEMID, I.LISTPRICE, I.UNITCOST, I.SUPPLIER, I.STATUS,
+        I.ATTR1, I.ATTR2, I.ATTR3, I.ATTR4, I.ATTR5, V.QTY,
+        P.PRODUCTID, P.NAME AS PNAME, P.DESCN AS PDESCN, P.CATEGORY AS PCATEGORY
+        FROM ITEM I, INVENTORY V, PRODUCT P
+        WHERE P.PRODUCTID = I.PRODUCTID
+        AND I.ITEMID = V.ITEMID
+        AND I.ITEMID = #{itemId}
+    </select>
+    <!-- 获取所有商品项（后台列表） -->
+    <select id="getAllItems" resultMap="itemResultMap">
+        SELECT I.ITEMID, I.LISTPRICE, I.UNITCOST, I.SUPPLIER, I.STATUS,
+               I.ATTR1, I.ATTR2, I.ATTR3, I.ATTR4, I.ATTR5, V.QTY,
+               P.PRODUCTID, P.NAME AS PNAME, P.DESCN AS PDESCN, P.CATEGORY AS PCATEGORY
+        FROM ITEM I, INVENTORY V, PRODUCT P
+        WHERE I.ITEMID = V.ITEMID AND I.PRODUCTID = P.PRODUCTID
+    </select>
+
+    <insert id="insertItem" parameterType="Item">
+        INSERT INTO ITEM (ITEMID, PRODUCTID, LISTPRICE, UNITCOST, SUPPLIER, STATUS, ATTR1, ATTR2, ATTR3, ATTR4, ATTR5)
+        VALUES (#{itemId}, #{productId}, #{listPrice}, #{unitCost}, #{supplierId}, #{status}, #{attribute1}, #{attribute2}, #{attribute3}, #{attribute4}, #{attribute5})
+    </insert>
+
+    <update id="updateItem" parameterType="Item">
+        UPDATE ITEM SET LISTPRICE = #{listPrice}, UNITCOST = #{unitCost}, SUPPLIER = #{supplierId},
+                        STATUS = #{status}, ATTR1 = #{attribute1}, ATTR2 = #{attribute2},
+                        ATTR3 = #{attribute3}, ATTR4 = #{attribute4}, ATTR5 = #{attribute5}
+        WHERE ITEMID = #{itemId}
+    </update>
+
+    <delete id="deleteItem">
+        DELETE FROM ITEM WHERE ITEMID = #{itemId}
+    </delete>
+
+    <!-- 更新库存数量（直接设置新数量） -->
+    <update id="updateInventoryQuantityDirect">
+        UPDATE INVENTORY SET QTY = #{quantity} WHERE ITEMID = #{itemId}
+    </update>
+
+    <delete id="deleteInventory">
+        DELETE FROM INVENTORY WHERE ITEMID = #{itemId}
+    </delete>
+
+    <update id="updateItemStatus">
+        UPDATE ITEM SET STATUS = #{status} WHERE ITEMID = #{itemId}
+    </update>
+</mapper>

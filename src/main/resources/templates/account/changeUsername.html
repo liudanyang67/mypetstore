@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common/layout :: head('PETSTORE - Change Username')}"></head>
+<body>
+
+<div th:replace="~{common/layout :: header}"></div>
+
+<div id="Content">
+    <div id="Catalog">
+        <h2>Change Username</h2>
+
+        <!-- 显示错误信息 -->
+        <div th:if="${errorMessage}" style="color: red; font-weight: bold; margin-bottom: 15px; padding: 10px; border: 1px solid red; background-color: #ffe6e6;">
+            <span th:text="${errorMessage}"></span>
+        </div>
+
+        <!-- 显示成功信息 -->
+        <div th:if="${successMessage}" style="color: green; font-weight: bold; margin-bottom: 15px; padding: 10px; border: 1px solid green; background-color: #e8f5e9;">
+            <span th:text="${successMessage}"></span>
+        </div>
+
+        <form th:action="@{/changeUsername}" method="post">
+            <table>
+                <tr>
+                    <td>Current Username:</td>
+                    <td><input type="text" th:value="${account.username}" readonly /></td>
+                </tr>
+                <tr>
+                    <td>New Username: <span style="color:red">*</span></td>
+                    <td><input type="text" name="newUsername" required minlength="3" maxlength="20" /></td>
+                </tr>
+                <tr>
+                    <td colspan="2" style="font-size: 12px; color: #666;">
+                        Note: Username can only be changed once per day.
+                    </td>
+                </tr>
+            </table>
+
+            <div style="margin-top: 20px;">
+                <input type="submit" value="Change Username" class="Button" />
+                <a th:href="@{/myAccount}" class="Button" style="margin-left: 10px;">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div th:replace="~{common/layout :: footer}"></div>
+
+</body>
+</html>

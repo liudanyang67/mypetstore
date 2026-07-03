@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common/layout :: head('Edit Product')}"></head>
+<body>
+
+<div th:replace="~{common/layout :: header}"></div>
+
+<div id="Content">
+    <div id="Catalog">
+        <h2>Edit Product</h2>
+        <form th:action="@{/admin/product/updateProduct}" method="post">
+            <input type="hidden" name="productId" th:value="${product.productId}" />
+            <table>
+                <tr>
+                    <td>Product ID:</td>
+                    <td><span th:text="${product.productId}"></span></td>
+                </tr>
+                <tr>
+                    <td>Name:</td>
+                    <td><input type="text" name="name" th:value="${product.name}" required/></td>
+                </tr>
+                <tr>
+                    <td>Description:</td>
+                    <td><input type="text" name="description" th:value="${product.description}" required/></td>
+                </tr>
+                <tr>
+                    <td>Category:</td>
+                    <td>
+                        <select name="categoryId">
+                            <option th:each="cat : ${categories}" th:value="${cat.categoryId}" th:text="${cat.name}"
+                                    th:selected="${cat.categoryId == product.categoryId}"></option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        <input type="submit" value="Update"/>
+                        <a th:href="@{/admin/product/productList}">Cancel</a>
+                    </td>
+                </tr>
+            </table>
+        </form>
+    </div>
+</div>
+
+<div th:replace="~{common/layout :: footer}"></div>
+</body>
+</html>

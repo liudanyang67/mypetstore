@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common/layout :: head('Admin Dashboard')}"></head>
+<body>
+
+<div th:replace="~{common/layout :: header}"></div>
+
+<div id="Content">
+    <div id="Catalog">
+        <h2>管理后台</h2>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin-top: 20px;">
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <span class="admin-icon">📦</span>
+                    <h3>商品管理</h3>
+                </div>
+                <div class="admin-card-body">
+                    <a th:href="@{/admin/product/categoryList}" class="admin-btn">分类管理</a>
+                    <a th:href="@{/admin/product/productList}" class="admin-btn">商品管理</a>
+                    <a th:href="@{/admin/product/itemList}" class="admin-btn">商品项管理</a>
+                </div>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <span class="admin-icon">👥</span>
+                    <h3>用户管理</h3>
+                </div>
+                <div class="admin-card-body">
+                    <a th:href="@{/admin/user/list}" class="admin-btn">用户列表</a>
+                </div>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <span class="admin-icon">📋</span>
+                    <h3>订单管理</h3>
+                </div>
+                <div class="admin-card-body">
+                    <a th:href="@{/admin/order/list}" class="admin-btn">订单列表</a>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 30px; text-align: center;">
+            <a th:href="@{/mainForm}" class="admin-btn admin-btn-secondary">🏠 返回前台首页</a>
+            <a th:href="@{/admin/logout}" class="admin-btn admin-btn-danger" style="margin-left: 10px;">退出登录</a>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{common/layout :: footer}"></div>
+
+<style>
+    .admin-card {
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        width: 280px;
+        transition: box-shadow 0.3s;
+    }
+
+    .admin-card:hover {
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .admin-card-header {
+        background: #005e21;
+        color: #fff;
+        padding: 15px;
+        border-radius: 4px 4px 0 0;
+        text-align: center;
+    }
+
+    .admin-card-header h3 {
+        margin: 8px 0 0 0;
+        color: #fff;
+        font-size: 16px;
+    }
+
+    .admin-icon {
+        font-size: 32px;
+    }
+
+    .admin-card-body {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .admin-btn {
+        display: block;
+        padding: 10px 15px;
+        background: #005e21;
+        color: #fff !important;
+        text-decoration: none;
+        border-radius: 3px;
+        text-align: center;
+        font-weight: bold;
+        transition: background 0.3s;
+    }
+
+    .admin-btn:hover {
+        background: #54c07a;
+        color: #fff !important;
+    }
+
+
+    .admin-btn-secondary {
+        background: #666;
+        display: inline-block;
+    }
+
+    .admin-btn-secondary:hover {
+        background: #888;
+        color: #fff;
+    }
+
+    .admin-btn-danger {
+        background: #c0392b;
+        display: inline-block;
+    }
+
+    .admin-btn-danger:hover {
+        background: #e74c3c;
+        color: #fff;
+    }
+</style>
+</body>
+</html>

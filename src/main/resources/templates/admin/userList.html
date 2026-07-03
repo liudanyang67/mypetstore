@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common/layout :: head('用户列表')}"></head>
+<body>
+
+<div th:replace="~{common/layout :: header}"></div>
+
+<div id="Content">
+    <div id="Catalog">
+        <h2>用户管理</h2>
+
+        <table class="admin-table">
+            <tr>
+                <th>用户名</th>
+                <th>邮箱</th>
+                <th>姓名</th>
+                <th>状态</th>
+                <th>角色</th>
+                <th>操作</th>
+            </tr>
+            <tr th:each="user : ${users}">
+                <td th:text="${user.username}"></td>
+                <td th:text="${user.email}"></td>
+                <td th:text="${user.firstName + ' ' + user.lastName}"></td>
+                <td th:text="${user.status == 1 ? '正常' : '异常'}" th:style="${user.status == 1} ? 'color: green; font-weight: bold;' : 'color: red; font-weight: bold;'"></td>
+                <td th:text="${user.role}"></td>
+                <td>
+                    <a th:href="@{/admin/user/edit(username=${user.username})}" class="admin-action-btn edit" style="color: #fff; font-size: 13px;">编辑</a>
+                    <a th:href="@{/admin/user/resetPwd(username=${user.username})}" class="admin-action-btn view" onclick="return confirm('确定重置密码为123456？')" style="color: #fff; font-size: 13px;">重置密码</a>
+
+                    <a th:if="${user.username != 'admin'}"
+                       th:href="@{/admin/user/toggleUserStatus(username=${user.username}, currentStatus=${user.status})}"
+                       th:class="${user.status == 1} ? 'admin-action-btn delete' : 'admin-action-btn edit'"
+                       th:text="${user.status == 1} ? '封禁' : '解封'"
+                       onclick="return confirm('确认更改用户状态？')">
+                    </a>
+                    <span th:if="${user.username == 'admin'}" style="color: #999; font-size: 12px;">保护</span>
+                </td>
+            </tr>
+        </table>
+
+        <a th:href="@{/admin/index}" class="admin-btn" style="margin-top: 20px; display: inline-block;">返回管理首页</a>
+    </div>
+</div>
+
+<div th:replace="~{common/layout :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common/layout :: head('PETSTORE - Item Detail')}"></head>
+<body>
+
+<div th:replace="~{common/layout :: header}"></div>
+
+<div id="Content">
+    <div id="Catalog">
+        <h2 th:text="${item.product.name}">Product Name</h2>
+
+        <table>
+            <tr>
+                <td colspan="2" style="text-align: center;">
+                    <img th:src="@{'/images/' + ${#strings.substring(item.product.description, #strings.indexOf(item.product.description, 'images/') + 7, #strings.indexOf(item.product.description, '.gif') + 4)}}"
+                         th:alt="${item.product.name}"
+                         onerror="this.src='/images/splash.gif';" />
+                </td>
+            </tr>
+            <tr>
+                <td><b>Item ID:</b></td>
+                <td th:text="${item.itemId}"></td>
+            </tr>
+            <tr>
+                <td><b>Product ID:</b></td>
+                <td th:text="${item.product.productId}"></td>
+            </tr>
+            <tr>
+                <td><b>Description:</b></td>
+                <td>
+                    <span th:text="${item.attribute1}"></span>
+                    <span th:text="${item.attribute2}"></span>
+                    <span th:text="${item.attribute3}"></span>
+                    <span th:text="${item.attribute4}"></span>
+                    <span th:text="${item.attribute5}"></span>
+                </td>
+            </tr>
+            <tr>
+                <td><b>List Price:</b></td>
+                <td th:text="${'$' + item.listPrice}"></td>
+            </tr>
+            <tr>
+                <td><b>Availability:</b></td>
+                <td th:text="${item.status == 'P' ? 'In Stock' : 'Out of Stock'}"></td>
+            </tr>
+        </table>
+
+        <form th:action="@{/addItemToCart}" method="get">
+            <input type="hidden" name="workingItemId" th:value="${item.itemId}" />
+            <input type="submit" value="Add to Cart" />
+        </form>
+
+        <p>
+            <a th:href="@{/productForm(productId=${item.product.productId})}">Back to Product</a>
+        </p>
+    </div>
+</div>
+
+<div th:replace="~{common/layout :: footer}"></div>
+
+</body>
+</html>

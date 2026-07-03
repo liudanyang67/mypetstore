@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common/layout :: head('PETSTORE - Register')}"></head>
+<body>
+
+<div th:replace="~{common/layout :: header}"></div>
+
+<div id="Content">
+    <div id="Catalog">
+        <h3>User Information</h3>
+
+        <form id="regForm" th:action="@{/register}" method="post">
+            <table>
+                <tr>
+                    <td>User ID:</td>
+                    <td>
+                        <input type="text" name="username" id="username" required />
+                        <span id="userMsg" style="color:red;display:none;">用户名已存在</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>New password:</td>
+                    <td><input type="password" name="password" id="password" required /></td>
+                </tr>
+                <tr>
+                    <td>Repeat password:</td>
+                    <td><input type="password" name="repeatedPassword" id="repeatedPassword" required /></td>
+                </tr>
+                <tr>
+                    <td>Email：<span style="color:red;">*</span></td>
+                    <td><input type="email" name="email" required placeholder="example@domain.com" /></td>
+                </tr>
+
+                <tr>
+                    <td>Captcha：<span style="color:red;">*</span></td>
+                    <td>
+                        <input type="text" name="captcha" id="registerCaptcha" maxlength="4" required />
+                        <img th:src="@{/captcha}" id="registerCaptchaImage" alt="Captcha" style="vertical-align: middle;" />
+                        <a href="javascript:refreshRegisterCaptcha()">Refresh</a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td colspan="2">
+                        <hr />
+                        <h3>Account Information</h3>
+                    </td>
+                </tr>
+                <tr>
+                    <td>First Name:</td>
+                    <td><input type="text" name="firstName" /></td>
+                </tr>
+                <tr>
+                    <td>Last Name:</td>
+                    <td><input type="text" name="lastName" /></td>
+                </tr>
+                <tr>
+                    <td>Address 1:</td>
+                    <td><input type="text" size="40" name="address1" /></td>
+                </tr>
+                <tr>
+                    <td>Address 2:</td>
+                    <td><input type="text" size="40" name="address2" /></td>
+                </tr>
+                <tr>
+                    <td>City:</td>
+                    <td><input type="text" name="city" /></td>
+                </tr>
+                <tr>
+                    <td>State:</td>
+                    <td><input type="text" size="4" name="state" /></td>
+                </tr>
+                <tr>
+                    <td>Zip:</td>
+                    <td><input type="text" size="10" name="zip" /></td>
+                </tr>
+                <tr>
+                    <td>Country:</td>
+                    <td><input type="text" size="15" name="country" /></td>
+                </tr>
+                <tr>
+                    <td>Phone:</td>
+                    <td><input type="text" name="phone" /></td>
+                </tr>
+
+                <tr>
+                    <td colspan="2">
+                        <hr />
+                        <h3>Profile Options</h3>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Language Preference:</td>
+                    <td>
+                        <select name="languagePreference">
+                            <option value="english">English</option>
+                            <option value="japanese">Japanese</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Favourite Category:</td>
+                    <td>
+                        <select name="favouriteCategoryId">
+                            <option value="FISH">Fish</option>
+                            <option value="DOGS">Dogs</option>
+                            <option value="REPTILES">Reptiles</option>
+                            <option value="CATS">Cats</option>
+                            <option value="BIRDS">Birds</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Enable MyList</td>
+                    <td><input type="checkbox" name="listOption" /></td>
+                </tr>
+                <tr>
+                    <td>Enable Banner</td>
+                    <td><input type="checkbox" name="bannerOption" /></td>
+                </tr>
+
+                <tr>
+                    <td colspan="2">
+                        <input type="submit" value="Save Account Information" />
+                    </td>
+                </tr>
+            </table>
+        </form>
+    </div>
+</div>
+
+<div th:replace="~{common/layout :: footer}"></div>
+
+<script>
+    function refreshRegisterCaptcha() {
+        document.getElementById('registerCaptchaImage').src = '/captcha?' + new Date().getTime();
+    }
+
+    window.onload = function() {
+        refreshRegisterCaptcha();
+    };
+</script>
+
+<script th:src="@{/js/checkAccountAjax.js}"></script>
+</body>
+</html>
